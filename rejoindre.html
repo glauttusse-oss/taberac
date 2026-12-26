@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horaires, adresse et contact | TABERAC</title>
+  <meta name="description" content="Horaires des cultes, adresse et contact de l’Église Tabernacle des Rachetés de Christ, avenue Ngasu, Kimbanseke.">
+  <link rel="icon" href="images/icone.png">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- ========== LE MENU (le même sur toutes les pages) ========== -->
+  <header class="entete">
+    <a class="marque" href="index.html">
+      <img src="images/icone.png" alt="" width="48" height="48">
+      <span>TABERAC</span>
+    </a>
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu">
+      <a href="index.html">Accueil</a>
+      <a href="eglise.html">L’église</a>
+      <a href="convictions.html">Nos convictions</a>
+      <a href="videos.html">Vidéos</a>
+      <a href="rejoindre.html" aria-current="page">Nous rejoindre</a>
+    </nav>
+    <div class="progression" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section class="titre-page">
+      <h1>Venez <em>comme vous êtes</em></h1>
+      <p>Les cultes sont ouverts à tous. Voici quand et où nous trouver.</p>
+    </section>
+
+    <p class="prochain"><span id="prochain-titre">Prochain culte</span> <strong id="prochain-date">Dimanche, 9h30</strong> <span id="prochain-nom">Grand culte dominical</span></p>
+
+    <!-- ========== L'EMPLOI DU TEMPS DE LA SEMAINE ========== -->
+    <!-- Si une heure change : corrigez l'heure écrite, --debut et --fin (16.5 = 16h30), ET script.js -->
+    <section id="cultes" class="cultes">
+      <h2 class="apparait">L’emploi du temps de la semaine</h2>
+      <div class="emploi">
+        <div class="heures-cote" aria-hidden="true"><span style="--h: 9">9h</span><span style="--h: 11">11h</span><span style="--h: 13">13h</span><span style="--h: 15">15h</span><span style="--h: 17">17h</span><span style="--h: 19">19h</span></div>
+        <ul>
+        <li class="jour libre" data-jour="1"><h3>Lundi</h3><p>Pas de culte</p></li>
+        <li class="jour libre" data-jour="2"><h3>Mardi</h3><p>Pas de culte</p></li>
+        <li class="jour mercredi" data-jour="3">
+          <h3>Mercredi</h3>
+          <div class="culte" style="--debut: 16.5; --fin: 18.5">
+            <p class="heures"><time>16h30</time><time>18h30</time></p>
+            <p class="nom">Prière</p>
+            <p class="quoi">L’église se réunit pour prier.</p>
+          </div>
+        </li>
+        <li class="jour libre" data-jour="4"><h3>Jeudi</h3><p>Pas de culte</p></li>
+        <li class="jour vendredi" data-jour="5">
+          <h3>Vendredi</h3>
+          <div class="culte" style="--debut: 16.5; --fin: 18.5">
+            <p class="heures"><time>16h30</time><time>18h30</time></p>
+            <p class="nom">Prédication</p>
+            <p class="quoi">L’enseignement de la Parole.</p>
+          </div>
+        </li>
+        <li class="jour libre" data-jour="6"><h3>Samedi</h3><p>Pas de culte</p></li>
+        <li class="jour dimanche" data-jour="0">
+          <h3>Dimanche</h3>
+          <div class="culte" style="--debut: 9.5; --fin: 13.5">
+            <p class="heures"><time>9h30</time><time>13h30</time></p>
+            <p class="nom">Grand culte dominical</p>
+            <p class="quoi">Louange, adoration et prédication.</p>
+          </div>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== LE CHEMIN POUR VENIR ========== -->
+    <section class="trajet">
+      <h2 class="apparait">Votre place est prête</h2>
+      <ol class="etapes apparait">
+        <li><strong>Descendez à l’arrêt Q3</strong><span>Wenze ya ba rebelle, à Kimbanseke</span></li>
+        <li><strong>Prenez l’avenue Ngasu</strong><span>Quartier 17 Mai</span></li>
+        <li><strong>Arrêtez-vous au n° 8 bis</strong><span>Vous êtes chez vous</span></li>
+      </ol>
+      <p class="actions"><a class="bouton" href="#ecrire">Prévenir de ma visite</a> <a class="lien" href="https://www.google.com/maps/search/?api=1&query=avenue+Ngasu+Kimbanseke+Kinshasa" target="_blank" rel="noopener">Ouvrir la carte</a></p>
+    </section>
+
+    <section id="venir" class="venir">
+      <div class="apparait">
+        <h2>Nous trouver</h2>
+        <dl>
+          <div><dt>Adresse</dt><dd>8 bis, avenue Ngasu<br>Quartier 17 Mai, commune de Kimbanseke<br>Kinshasa</dd></div>
+          <div><dt>Repère</dt><dd>Arrêt Q3 (wenze ya ba rebelle)</dd></div>
+          <div><dt>Téléphone</dt><dd><a href="tel:+243895542966">+243 895 542 966</a></dd></div>
+        </dl>
+        <a class="lien clair" href="https://www.google.com/maps/search/?api=1&query=avenue+Ngasu+Kimbanseke+Kinshasa" target="_blank" rel="noopener">Chercher l’avenue sur la carte</a>
+      </div>
+
+      <!-- Le formulaire prépare un message WhatsApp : la personne le relit et l'envoie elle-même -->
+      <form id="ecrire" class="ecrire apparait">
+        <h2>Écrire à l’église</h2>
+        <label>Votre nom <input name="nom" autocomplete="name" required></label>
+        <label>Sujet
+          <select name="sujet">
+            <option>Je veux venir au culte</option>
+            <option>Une demande de prière</option>
+            <option>Une question sur la foi</option>
+            <option>Autre</option>
+          </select>
+        </label>
+        <label>Votre message <textarea name="message" rows="4" required></textarea></label>
+        <button class="bouton dore" type="submit">Préparer le message WhatsApp</button>
+        <p class="note">WhatsApp s’ouvre avec votre message. Vous le relisez, puis vous l’envoyez.</p>
+      </form>
+    </section>
+  </main>
+
+  <!-- ========== LE BAS DE PAGE (le même sur toutes les pages) ========== -->
+  <footer class="pied">
+    <img src="images/logo.png" width="480" height="481" loading="lazy" alt="Logo de l’Église Tabernacle des Rachetés de Christ">
+    <div>
+      <p class="benediction">Que Dieu vous bénisse richement !</p>
+      <p>Église Tabernacle des Rachetés de Christ (TABERAC)<br>8 bis, avenue Ngasu, quartier 17 Mai, Kimbanseke, Kinshasa</p>
+    </div>
+    <p class="pied-liens"><a href="https://www.youtube.com/@pasteurmangitv2929" target="_blank" rel="noopener">YouTube</a> <a href="tel:+243895542966">+243 895 542 966</a></p>
+  </footer>
+
+  <!-- Les deux boutons qui restent à l'écran -->
+  <div class="boutons-fixes">
+    <a class="btn-youtube" href="https://www.youtube.com/@pasteurmangitv2929" target="_blank" rel="noopener"><img src="images/youtube.png" width="154" height="52" alt="Ouvrir notre chaîne YouTube"></a>
+    <a class="btn-whatsapp" href="https://wa.me/243826787512" target="_blank" rel="noopener"><img src="images/whatsapp.png" width="148" height="148" alt=""><span>WhatsApp</span></a>
+  </div>
+
+  <script src="videos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

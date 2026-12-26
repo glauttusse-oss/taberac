@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Église Tabernacle des Rachetés de Christ (TABERAC), Kinshasa</title>
+  <meta name="description" content="Église du Message à Kimbanseke, Kinshasa, avec le Rév. Pasteur Jules Mangi. Cultes le mercredi, le vendredi et le dimanche.">
+  <link rel="icon" href="images/icone.png">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- ========== LE MENU (le même sur toutes les pages) ========== -->
+  <header class="entete">
+    <a class="marque" href="index.html">
+      <img src="images/icone.png" alt="" width="48" height="48">
+      <span>TABERAC</span>
+    </a>
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu">
+      <a href="index.html" aria-current="page">Accueil</a>
+      <a href="eglise.html">L’église</a>
+      <a href="convictions.html">Nos convictions</a>
+      <a href="videos.html">Vidéos</a>
+      <a href="rejoindre.html">Nous rejoindre</a>
+    </nav>
+    <div class="progression" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <section id="accueil" class="accueil">
+      <div class="aube" aria-hidden="true"></div>
+      <div class="accueil-texte">
+        <h1>
+          <span class="ligne petit"><span>Église</span></span>
+          <span class="ligne"><span>Tabernacle</span></span>
+          <span class="ligne"><span>des Rachetés</span></span>
+          <span class="ligne or"><span>de Christ</span></span>
+        </h1>
+        <p class="intro">Shalom, peuple de Dieu ! Nous sommes une église du Message, conduite par le Saint-Esprit, à Kimbanseke, Kinshasa.</p>
+        <p class="actions">
+          <a class="bouton dore" href="rejoindre.html">Venir au culte</a>
+          <a class="lien clair" href="videos.html">Regarder les vidéos</a>
+        </p>
+      </div>
+      <!-- La nuée, dans la pyramide du logo -->
+      <div class="scene">
+        <svg class="trace" viewBox="0 0 800 700" role="img" aria-label="La photo de la nuée, dans la pyramide de notre logo">
+          <defs><clipPath id="triangle"><path d="M400 20 L780 680 L20 680 Z"/></clipPath>
+          <linearGradient id="lueur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff3cf" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+          <g clip-path="url(#triangle)" class="nuee">
+            <image href="images/nuee-pyramide.webp" width="800" height="700"/>
+            <rect class="lueur" x="-260" y="0" width="240" height="700" fill="url(#lueur)"/>
+          </g>
+          <path class="contour-large" d="M400 20 L780 680 L20 680 Z"/>
+          <path class="contour" pathLength="1" d="M400 20 L780 680 L20 680 Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <p class="prochain"><span id="prochain-titre">Prochain culte</span> <strong id="prochain-date">Dimanche, 9h30</strong> <span id="prochain-nom">Grand culte dominical</span></p>
+
+    <section class="bienvenue">
+      <div class="apparait">
+        <h2>Bienvenue au Tabernacle des Rachetés de Christ</h2>
+        <p>Nous sommes une église interdénominationnelle, qui dépend du Saint-Esprit. Chaque semaine, nous nous rassemblons pour la Parole, la prière et la louange.</p>
+        <p>Nous vous accueillons à bras ouverts.</p>
+        <p lang="en" class="anglais">Welcome to the Tabernacle of the Redeemed of Christ. May God bless you.</p>
+      </div>
+      <a class="carte-pasteur apparait" href="eglise.html">
+        <img src="images/pasteur-accueil.webp" width="900" height="1200" loading="lazy" alt="Portrait souriant du pasteur Jules Mangi">
+        <span><strong>Rév. Pasteur Jules Mangi</strong> Responsable et fondateur de l’église</span>
+      </a>
+    </section>
+
+    <!-- ========== LE PROPHÈTE, AU CENTRE ========== -->
+    <section class="message">
+      <p class="surtitre apparait">Message du temps de la fin</p>
+      <h2 class="apparait">Nous sommes une église du Message</h2>
+      <div class="message-trois">
+        <p class="apparait">Nous prêchons l’Évangile de Jésus-Christ, qui s’est manifesté en William Marrion Branham, son prophète.</p>
+        <figure class="apparait">
+          <img src="images/prophete.webp" width="600" height="750" loading="lazy" alt="Portrait de profil du prophète William Marrion Branham">
+          <figcaption>William Marrion Branham</figcaption>
+        </figure>
+        <p class="apparait">Nous croyons qu’il est le véritable prophète promis dans Malachie, chapitre 4, le messager que Dieu a envoyé au temps de la fin.</p>
+      </div>
+      <a class="bouton dore" href="convictions.html">Découvrir nos convictions</a>
+    </section>
+
+    <!-- ========== L'EMPLOI DU TEMPS DE LA SEMAINE ========== -->
+    <!-- Si une heure change : corrigez l'heure écrite, --debut et --fin (16.5 = 16h30), ET script.js -->
+    <section id="cultes" class="cultes">
+      <h2 class="apparait">L’emploi du temps de la semaine</h2>
+      <div class="emploi">
+        <div class="heures-cote" aria-hidden="true"><span style="--h: 9">9h</span><span style="--h: 11">11h</span><span style="--h: 13">13h</span><span style="--h: 15">15h</span><span style="--h: 17">17h</span><span style="--h: 19">19h</span></div>
+        <ul>
+        <li class="jour libre" data-jour="1"><h3>Lundi</h3><p>Pas de culte</p></li>
+        <li class="jour libre" data-jour="2"><h3>Mardi</h3><p>Pas de culte</p></li>
+        <li class="jour mercredi" data-jour="3">
+          <h3>Mercredi</h3>
+          <div class="culte" style="--debut: 16.5; --fin: 18.5">
+            <p class="heures"><time>16h30</time><time>18h30</time></p>
+            <p class="nom">Prière</p>
+            <p class="quoi">L’église se réunit pour prier.</p>
+          </div>
+        </li>
+        <li class="jour libre" data-jour="4"><h3>Jeudi</h3><p>Pas de culte</p></li>
+        <li class="jour vendredi" data-jour="5">
+          <h3>Vendredi</h3>
+          <div class="culte" style="--debut: 16.5; --fin: 18.5">
+            <p class="heures"><time>16h30</time><time>18h30</time></p>
+            <p class="nom">Prédication</p>
+            <p class="quoi">L’enseignement de la Parole.</p>
+          </div>
+        </li>
+        <li class="jour libre" data-jour="6"><h3>Samedi</h3><p>Pas de culte</p></li>
+        <li class="jour dimanche" data-jour="0">
+          <h3>Dimanche</h3>
+          <div class="culte" style="--debut: 9.5; --fin: 13.5">
+            <p class="heures"><time>9h30</time><time>13h30</time></p>
+            <p class="nom">Grand culte dominical</p>
+            <p class="quoi">Louange, adoration et prédication.</p>
+          </div>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- La bande qui défile -->
+    <div class="bande" aria-hidden="true"><div class="bande-piste"><span>Évangile</span><span>Louange</span><span>Adoration</span><span>Prière</span><span>Saint-Esprit</span><span>Nourriture spirituelle</span><span>Message du temps de la fin</span><span>Évangile</span><span>Louange</span><span>Adoration</span><span>Prière</span><span>Saint-Esprit</span><span>Nourriture spirituelle</span><span>Message du temps de la fin</span><span>Évangile</span><span>Louange</span><span>Adoration</span><span>Prière</span><span>Saint-Esprit</span><span>Nourriture spirituelle</span><span>Message du temps de la fin</span><span>Évangile</span><span>Louange</span><span>Adoration</span><span>Prière</span><span>Saint-Esprit</span><span>Nourriture spirituelle</span><span>Message du temps de la fin</span></div></div>
+
+    <section class="recentes">
+      <div class="titre-et-lien">
+        <h2 class="apparait">Les dernières prédications</h2>
+        <a class="lien clair" href="videos.html">Toutes les vidéos</a>
+      </div>
+      <!-- Les 3 premières vidéos de videos.js -->
+      <ul class="grille-videos" data-videos="predication" data-nombre="3"></ul>
+    </section>
+
+    <!-- Chiffres de la chaîne au 26 décembre 2026 : à mettre à jour de temps en temps -->
+    <section class="impact">
+      <p class="impact-grand"><strong data-compte="631">631</strong> vidéos pour nourrir votre foi</p>
+      <dl>
+        <div><dd data-compte="874">874</dd><dt>abonnés suivent la chaîne</dt></div>
+        <div><dd data-compte="3">3</dd><dt>cultes chaque semaine</dt></div>
+      </dl>
+      <a class="youtube-grand" href="https://www.youtube.com/@pasteurmangitv2929" target="_blank" rel="noopener"><img src="images/youtube.png" width="154" height="52" alt="YouTube"> <span>PASTEUR MANGI TV</span></a>
+    </section>
+
+    <!-- ========== LE CHEMIN POUR VENIR ========== -->
+    <section class="trajet">
+      <h2 class="apparait">Votre place est prête</h2>
+      <ol class="etapes apparait">
+        <li><strong>Descendez à l’arrêt Q3</strong><span>Wenze ya ba rebelle, à Kimbanseke</span></li>
+        <li><strong>Prenez l’avenue Ngasu</strong><span>Quartier 17 Mai</span></li>
+        <li><strong>Arrêtez-vous au n° 8 bis</strong><span>Vous êtes chez vous</span></li>
+      </ol>
+      <p class="actions"><a class="bouton" href="rejoindre.html">Voir les horaires et le contact</a> <a class="lien" href="https://www.google.com/maps/search/?api=1&query=avenue+Ngasu+Kimbanseke+Kinshasa" target="_blank" rel="noopener">Ouvrir la carte</a></p>
+    </section>
+  </main>
+
+  <!-- ========== LE BAS DE PAGE (le même sur toutes les pages) ========== -->
+  <footer class="pied">
+    <img src="images/logo.png" width="480" height="481" loading="lazy" alt="Logo de l’Église Tabernacle des Rachetés de Christ">
+    <div>
+      <p class="benediction">Que Dieu vous bénisse richement !</p>
+      <p>Église Tabernacle des Rachetés de Christ (TABERAC)<br>8 bis, avenue Ngasu, quartier 17 Mai, Kimbanseke, Kinshasa</p>
+    </div>
+    <p class="pied-liens"><a href="https://www.youtube.com/@pasteurmangitv2929" target="_blank" rel="noopener">YouTube</a> <a href="tel:+243895542966">+243 895 542 966</a></p>
+  </footer>
+
+  <!-- Les deux boutons qui restent à l'écran -->
+  <div class="boutons-fixes">
+    <a class="btn-youtube" href="https://www.youtube.com/@pasteurmangitv2929" target="_blank" rel="noopener"><img src="images/youtube.png" width="154" height="52" alt="Ouvrir notre chaîne YouTube"></a>
+    <a class="btn-whatsapp" href="https://wa.me/243826787512" target="_blank" rel="noopener"><img src="images/whatsapp.png" width="148" height="148" alt=""><span>WhatsApp</span></a>
+  </div>
+
+  <script src="videos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
