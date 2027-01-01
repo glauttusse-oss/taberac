@@ -116,6 +116,9 @@ def main():
         depart = d.setdefault("depart", dict(DEPART))
         depart.setdefault(an, c["vues"])
         d["annee"] = [an, c["vues"] - depart[an]]
+        # Une ligne par jour (heure de Kinshasa) : [date, total des vues, abonnés, vidéos], pour la page administrateur
+        jour = str((maintenant + dt.timedelta(hours=1)).date())
+        d["jours"] = [x for x in d.get("jours", []) if x[0] != jour][-400:] + [[jour, c["vues"], d.get("abonnes"), d.get("videos")]]
     d["annees"] = ANNEES
     d["maj"] = maintenant.isoformat(timespec="seconds")
     sortie.write_text(json.dumps(d, ensure_ascii=False, indent=1), "utf-8")

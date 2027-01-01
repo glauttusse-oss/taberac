@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administration, TABERAC</title>
+  <link rel="icon" href="images/icone.png">
+  <link rel="stylesheet" href="administrateur.css">
+</head>
+<body>
+  <header class="cote">
+    <a class="marque" href="administrateur.html"><img src="images/icone.png" alt="" width="52" height="52"><span>TABERAC<small>Administration</small></span></a>
+    <nav aria-label="Administration">
+      <a href="#resume" aria-current="true">Résumé</a>
+      <a href="#chaine">La chaîne</a>
+      <a href="#videos">Les vidéos</a>
+      <a href="#site">Le site</a>
+      <a href="#annonce">Annoncer un culte</a>
+    </nav>
+    <a class="voir" href="index.html">Voir le site</a>
+  </header>
+
+  <main>
+    <section id="resume" class="tete">
+      <video src="images/nuee.mp4" poster="images/nuee.webp" muted loop playsinline aria-hidden="true"></video>
+      <div class="tete-haut">
+        <p id="aujourdhui"></p>
+        <button id="actualiser" type="button">Actualiser</button>
+      </div>
+      <div class="tete-bas">
+        <div>
+          <h1>PASTEUR MANGI TV</h1>
+          <p class="geant" data-c="vues">0</p>
+          <p class="sous">vues sur la chaîne depuis le début</p>
+        </div>
+        <div class="rdv">
+          <h2 id="rdv-titre">Prochain culte</h2>
+          <p class="rdv-nom" id="rdv-nom"></p>
+          <p id="rdv-date"></p>
+          <p class="rebours" id="rebours"></p>
+          <a class="bouton rouge" href="https://studio.youtube.com/channel/UCUdhRih3OwMsbbA2XKlTN2Q/livestreaming" target="_blank" rel="noopener">Passer en direct</a>
+        </div>
+      </div>
+    </section>
+
+    <dl class="chiffres">
+      <div><dt>Vues en 2027</dt><dd data-c="annee">0</dd><p>depuis le 1er janvier</p></div>
+      <div><dt>Vues en 24 heures</dt><dd data-c="vues24">En attente</dd><p id="note24">sur toute la chaîne</p></div>
+      <div class="objectif"><dt>Abonnés</dt><dd data-c="abonnes">0</dd><div class="jauge"><i></i></div><p id="reste"></p></div>
+      <div><dt>Vidéos</dt><dd data-c="videos">0</dd><p>sur la chaîne</p></div>
+      <div><dt>Visites du site</dt><dd data-c="visites">0</dd><p id="visites-jour">depuis l’ouverture</p></div>
+    </dl>
+
+    <section id="chaine" class="bloc">
+      <div class="bloc-tete">
+        <h2>Les vues de la chaîne</h2>
+        <div class="choix" role="group" aria-label="Période">
+          <button type="button" data-periode="2026" aria-pressed="true">2026, mois par mois</button>
+          <button type="button" data-periode="jours" aria-pressed="false">2027, jour par jour</button>
+        </div>
+      </div>
+      <p class="phrase" id="phrase-vues"></p>
+      <div class="graphe" id="graphe-vues"></div>
+      <details><summary>Voir les chiffres dans un tableau</summary><div id="table-vues"></div></details>
+    </section>
+
+    <section id="videos" class="bloc">
+      <div class="bloc-tete">
+        <h2>Les dernières vidéos</h2>
+        <div class="choix" role="group" aria-label="Type de vidéos">
+          <button type="button" data-type="tout" aria-pressed="true">Toutes</button>
+          <button type="button" data-type="court" aria-pressed="false">Shorts</button>
+          <button type="button" data-type="long" aria-pressed="false">Cultes et vidéos</button>
+        </div>
+      </div>
+      <p class="phrase" id="phrase-videos"></p>
+      <ol class="classement" id="classement"></ol>
+    </section>
+
+    <div class="deux">
+      <section id="site" class="bloc">
+        <h2>Les visites du site</h2>
+        <p class="phrase" id="phrase-site"></p>
+        <div class="graphe petit" id="graphe-site"></div>
+        <h3>Les pages les plus vues</h3>
+        <ol class="pages" id="pages"></ol>
+        <a class="lien" href="https://taberac.goatcounter.com" target="_blank" rel="noopener">Ouvrir les statistiques détaillées</a>
+      </section>
+
+      <section id="annonce" class="bloc">
+        <h2>Annoncer un culte</h2>
+        <p class="phrase">Choisissez le culte. Le message est prêt à partir dans le groupe WhatsApp.</p>
+        <label for="quel">Le culte</label>
+        <select id="quel"></select>
+        <label for="theme">Le thème, si vous le connaissez</label>
+        <input id="theme" type="text" autocomplete="off">
+        <label for="texte">Le message</label>
+        <textarea id="texte" rows="11"></textarea>
+        <div class="gestes">
+          <button class="bouton" id="envoyer" type="button">Ouvrir dans WhatsApp</button>
+          <button class="bouton clair" id="copier" type="button">Copier le message</button>
+        </div>
+        <p id="copie" role="status"></p>
+      </section>
+    </div>
+
+    <section class="bloc raccourcis">
+      <h2>Aller vite</h2>
+      <ul>
+        <li><a href="https://www.youtube.com/upload" target="_blank" rel="noopener"><strong>Ajouter une vidéo</strong><span>L’envoyer sur la chaîne</span></a></li>
+        <li><a href="https://studio.youtube.com/channel/UCUdhRih3OwMsbbA2XKlTN2Q/comments" target="_blank" rel="noopener"><strong>Lire les commentaires</strong><span>Et répondre aux fidèles</span></a></li>
+        <li><a href="https://studio.youtube.com/channel/UCUdhRih3OwMsbbA2XKlTN2Q/analytics" target="_blank" rel="noopener"><strong>Statistiques YouTube</strong><span>Le détail dans Studio</span></a></li>
+        <li><a href="https://github.com/glauttusse-oss/taberac/tree/gh-pages" target="_blank" rel="noopener"><strong>Modifier le site</strong><span>Les fichiers sur GitHub</span></a></li>
+      </ul>
+    </section>
+
+    <section class="etat" aria-label="État des services"><h2>Tout fonctionne ?</h2><ul id="etat"></ul></section>
+  </main>
+
+  <div id="bulle" role="status" hidden></div>
+  <script src="chaine.js"></script>
+  <script src="cultes.js"></script>
+  <script src="administrateur.js"></script>
+</body>
+</html>
