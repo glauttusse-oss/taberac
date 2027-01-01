@@ -1,0 +1,35 @@
+name: Mise à jour YouTube
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/youtube.yml", "outils/chaine.py"]
+permissions:
+  contents: write
+  actions: write
+concurrency: youtube
+jobs:
+  chiffres:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire la chaîne
+        run: |
+          mkdir sortie
+          git fetch --depth 1 origin donnees && git show FETCH_HEAD:chaine.json > sortie/chaine.json || rm -f sortie/chaine.json
+          python3 outils/chaine.py sortie/chaine.json
+      - name: Ranger les chiffres
+        run: |
+          cd sortie
+          git init -q -b donnees
+          git config user.name "Mise à jour YouTube"
+          git config user.email "actions@users.noreply.github.com"
+          git add chaine.json
+          git commit -qm "Chiffres de la chaîne"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" donnees
+      - name: Rester en marche
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/youtube.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}
