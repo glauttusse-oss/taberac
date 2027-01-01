@@ -24,6 +24,9 @@ const videos = [
   { id: "OZwRQTZLG1Y", genre: "louange", titre: "Lipata", par: "Fr Billy Isangou", date: "2026", duree: "5:18" },
 ];
 
+/* Les vidéos à ne pas montrer sur le site (par exemple un direct coupé) : on écrit leur id */
+const cachees = ["xJdgqby5_bY", "51G0ZnPONJk"];
+
 /* ============================================================
    LES SHORTS (vidéos debout). La photo de chaque short est dans
    images/shorts, et porte le même nom que son id.
