@@ -119,7 +119,7 @@ async function lireVisites() {
   visites.total = await lire("TOTAL");
   visites.pages = (await Promise.all(PAGES.map(async ([c, n]) => ({ n, v: (await lire(c)) + (c === "/taberac/" ? await lire("/taberac/index.html") : 0) })))).sort((a, b) => b.v - a.v);
   visites.jours = [];
-  for (const d of dates) visites.jours.push({ long: courtJour(d), court: String(Number(d.slice(8))), n: await lire("TOTAL", `?start=${d}&end=${d}`) });
+  for (const d of dates) visites.jours.push({ long: courtJour(d), court: String(Number(d.slice(8))), n: await lire("TOTAL", `?start=${d}&end=${dateKin(new Date(new Date(d + "T12:00:00Z").getTime() + JOUR))}`) });
   poser("visites", visites.total);
   $("#visites-jour").textContent = `dont ${nb(visites.jours.at(-1).n)} aujourd’hui`;
   $("#phrase-site").textContent = `${s(visites.total, "visite")} depuis l’ouverture du compteur, le 1er janvier 2027.`;
