@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Horaires, adresse et contact | TABERAC</title>
   <meta name="description" content="Horaires des cultes, adresse et contact de l’Église Tabernacle des Rachetés de Christ, avenue Ngasu, Kimbanseke.">
+  <!-- La carte qui s'affiche quand on envoie le lien sur WhatsApp ou Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Église Tabernacle des Rachetés de Christ">
+  <meta property="og:title" content="Venir au culte | Tabernacle des Rachetés de Christ">
+  <meta property="og:description" content="Les horaires des cultes, l’adresse et le contact de l’église, à Kimbanseke, Kinshasa.">
+  <meta property="og:url" content="https://glauttusse-oss.github.io/taberac/rejoindre.html">
+  <meta property="og:image" content="https://glauttusse-oss.github.io/taberac/images/couverture-2027.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Site officiel de l’Église Tabernacle des Rachetés de Christ">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://glauttusse-oss.github.io/taberac/rejoindre.html">
   <link rel="icon" href="images/icone.png">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add("js");</script>
@@ -32,9 +46,14 @@
     <section class="titre-page">
       <h1>Venez <em>comme vous êtes</em></h1>
       <p>Les cultes sont ouverts à tous. Voici quand et où nous trouver.</p>
+      <svg class="vague" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#dbe6ff" d="M0 74 C260 150 520 138 780 84 S1230 24 1440 78 V170 H0 Z"><animate attributeName="d" dur="13s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M0 74 C260 150 520 138 780 84 S1230 24 1440 78 V170 H0 Z;M0 96 C260 30 520 52 780 104 S1230 142 1440 92 V170 H0 Z;M0 74 C260 150 520 138 780 84 S1230 24 1440 78 V170 H0 Z"/></path>
+        <path fill="#e30613" d="M0 70 C260 146 520 132 780 78 S1230 18 1440 72 V84 C1230 32 1040 42 780 92 S260 160 0 84 Z"><animate attributeName="d" dur="11s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M0 70 C260 146 520 132 780 78 S1230 18 1440 72 V84 C1230 32 1040 42 780 92 S260 160 0 84 Z;M0 66 C260 118 520 142 780 100 S1230 24 1440 50 V62 C1230 40 1040 74 780 114 S260 132 0 80 Z;M0 70 C260 146 520 132 780 78 S1230 18 1440 72 V84 C1230 32 1040 42 780 92 S260 160 0 84 Z"/></path>
+        <path fill="#fff" d="M0 106 C260 168 520 160 780 118 S1230 62 1440 108 V170 H0 Z"><animate attributeName="d" dur="11s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M0 106 C260 168 520 160 780 118 S1230 62 1440 108 V170 H0 Z;M0 102 C260 146 520 168 780 138 S1230 66 1440 88 V170 H0 Z;M0 106 C260 168 520 160 780 118 S1230 62 1440 108 V170 H0 Z"/></path>
+      </svg>
     </section>
 
-    <p class="prochain"><span id="prochain-titre">Prochain culte</span> <strong id="prochain-date">Dimanche, 9h30</strong> <span id="prochain-nom">Grand culte dominical</span></p>
+    <p class="prochain"><span id="prochain-titre">Prochain culte</span> <strong id="prochain-date">Dimanche, 9h30</strong> <span id="prochain-nom">Grand culte dominical</span> <a class="lien" href="https://www.youtube.com/@pasteurmangitv2929/live" target="_blank" rel="noopener">Suivre en direct sur YouTube</a></p>
 
     <!-- ========== L'EMPLOI DU TEMPS DE LA SEMAINE ========== -->
     <!-- Si une heure change : corrigez l'heure écrite, --debut et --fin (16.5 = 16h30), ET script.js -->
@@ -60,6 +79,7 @@
             <p class="heures"><time>16h30</time><time>18h30</time></p>
             <p class="nom">Prédication</p>
             <p class="quoi">L’enseignement de la Parole.</p>
+            <p class="direct">En direct</p>
           </div>
         </li>
         <li class="jour libre" data-jour="6"><h3>Samedi</h3><p>Pas de culte</p></li>
@@ -69,6 +89,7 @@
             <p class="heures"><time>9h30</time><time>13h30</time></p>
             <p class="nom">Grand culte dominical</p>
             <p class="quoi">Louange, adoration et prédication.</p>
+            <p class="direct">En direct</p>
           </div>
         </li>
         </ul>
@@ -110,7 +131,7 @@
           </select>
         </label>
         <label>Votre message <textarea name="message" rows="4" required></textarea></label>
-        <button class="bouton dore" type="submit">Préparer le message WhatsApp</button>
+        <button class="bouton rouge" type="submit">Préparer le message WhatsApp</button>
         <p class="note">WhatsApp s’ouvre avec votre message. Vous le relisez, puis vous l’envoyez.</p>
       </form>
     </section>
@@ -121,7 +142,7 @@
     <img src="images/logo.png" width="480" height="481" loading="lazy" alt="Logo de l’Église Tabernacle des Rachetés de Christ">
     <div>
       <p class="benediction">Que Dieu vous bénisse richement !</p>
-      <p>Église Tabernacle des Rachetés de Christ (TABERAC)<br>8 bis, avenue Ngasu, quartier 17 Mai, Kimbanseke, Kinshasa</p>
+      <p>Site officiel de l’Église Tabernacle des Rachetés de Christ (TABERAC)<br>8 bis, avenue Ngasu, quartier 17 Mai, Kimbanseke, Kinshasa</p>
     </div>
     <p class="pied-liens"><a href="https://www.youtube.com/@pasteurmangitv2929" target="_blank" rel="noopener">YouTube</a> <a href="tel:+243895542966">+243 895 542 966</a></p>
   </footer>
@@ -132,6 +153,7 @@
     <a class="btn-whatsapp" href="https://wa.me/243826787512" target="_blank" rel="noopener"><img src="images/whatsapp.png" width="148" height="148" alt=""><span>WhatsApp</span></a>
   </div>
 
+  <script src="chaine.js"></script>
   <script src="videos.js"></script>
   <script src="script.js"></script>
 </body>
