@@ -10,6 +10,9 @@ const cultes = [
   { jour: 0, debut: "09:30", fin: "13:30", nom: "Grand culte dominical" },
 ];
 
+// Les jours SANS culte (année-mois-jour). Pour en ajouter un : ["2027-01-01", "2027-05-07"]
+const sansCulte = ["2027-01-01"];
+
 const MINUTE = 60 * 1000;
 const JOUR = 24 * 60 * MINUTE;
 const nomsJours = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
@@ -20,13 +23,17 @@ const nomsMois = ["janvier", "février", "mars", "avril", "mai", "juin", "juille
    On calcule toujours à l'heure de Kinshasa, même si le
    visiteur est dans un autre pays.
    ============================================================ */
+// La date à Kinshasa, écrite comme 2027-01-01
+function dateKin(date) { return new Date(date.getTime() + 60 * MINUTE).toISOString().slice(0, 10); }
+
 function prochainRendezVous(maintenant) {
   const kin = new Date(maintenant.getTime() + 60 * MINUTE); // Kinshasa = heure universelle + 1
   const minuit = Date.UTC(kin.getUTCFullYear(), kin.getUTCMonth(), kin.getUTCDate()) - 60 * MINUTE;
   const liste = [];
 
-  for (let i = 0; i <= 7; i++) {
+  for (let i = 0; i <= 21; i++) {
     const jour = (kin.getUTCDay() + i) % 7;
+    if (sansCulte.includes(dateKin(new Date(minuit + i * JOUR)))) continue;
     cultes.filter((c) => c.jour === jour).forEach((c) => {
       const enMinutes = (h) => { const [a, b] = h.split(":").map(Number); return a * 60 + b; };
       liste.push({
@@ -66,6 +73,15 @@ function mettreAJour() {
   signe.className = "signe";
   signe.textContent = enCours ? "En ce moment" : "Prochain culte";
   document.querySelector(`.jour[data-jour="${jourKin(r.debut)}"] .culte`)?.prepend(signe);
+
+  // Aujourd'hui est un jour sans culte : on le dit aussi dans l'emploi du temps
+  if (sansCulte.includes(dateKin(maintenant))) {
+    const pause = signe.cloneNode();
+    pause.textContent = "Pas de culte aujourd’hui";
+    const bloc = document.querySelector(`.jour[data-jour="${jourKin(maintenant)}"] .culte`);
+    bloc?.prepend(pause);
+    bloc?.classList.add("sans");
+  }
 }
 setInterval(mettreAJour, MINUTE);
 
@@ -85,15 +101,28 @@ menu.addEventListener("click", () => ouvrirMenu(false));
 /* ============================================================
    5. LES VIDÉOS (la liste est dans videos.js)
    ============================================================ */
+// Les nouvelles vidéos de YouTube passent devant ; celles de videos.js gardent leur beau titre
+function ranger(liste, courtes) {
+  const connues = new Map(liste.map((v) => [v.id, v]));
+  const ailleurs = new Set([...videos, ...courts].map((v) => v.id));
+  const recentes = chaine.liste.filter((v) => v.court === courtes && (connues.has(v.id) || !ailleurs.has(v.id)));
+  const ids = new Set(recentes.map((v) => v.id));
+  return [...recentes.map((v) => ({ ...v, ...connues.get(v.id), vues: v.vues })), ...liste.filter((v) => !ids.has(v.id))];
+}
+const ecrireNombre = (n) => Number(n).toLocaleString("fr-FR").replace(/\u202f/g, "\u00a0");
+const ecrireVues = (v) => (v.vues > 1 ? `, ${ecrireNombre(v.vues)} vues` : "");
+// Un titre YouTube est écrit comme du texte, jamais comme du code
+const propre = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
 function remplirVideos(grille, genre) {
-  const choix = videos.filter((v) => genre === "tout" || v.genre === genre).slice(0, Number(grille.dataset.nombre) || undefined);
+  const choix = ranger(videos, false).filter((v) => genre === "tout" || v.genre === genre).slice(0, Number(grille.dataset.nombre) || undefined);
   grille.replaceChildren(...choix.map((v) => {
     const ligne = document.createElement("li");
     ligne.innerHTML = `
       <a class="video" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">
-        <span class="vignette"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"><span class="duree">${v.duree}</span></span>
-        <strong>${v.titre}</strong>
-        <small>${v.par}, ${v.date}</small>
+        <span class="vignette"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy">${v.duree ? `<span class="duree">${v.duree}</span>` : ""}</span>
+        <strong>${propre(v.titre)}</strong>
+        <small>${propre(v.par)}, ${v.date}${ecrireVues(v)}</small>
       </a>`;
     ligne.querySelector("img").addEventListener("error", (e) => e.target.remove()); // pas de connexion : on garde le fond bleu
     ligne.querySelector("a").addEventListener("click", (e) => regarder(e, v));
@@ -101,13 +130,34 @@ function remplirVideos(grille, genre) {
   }));
 }
 
+// Les shorts : la rangée de vidéos debout
+function remplirCourts(rail) {
+  rail.replaceChildren(...ranger(courts, true).slice(0, 14).map((v) => {
+    const ligne = document.createElement("li");
+    ligne.innerHTML = `
+      <a class="video" href="https://www.youtube.com/shorts/${v.id}" target="_blank" rel="noopener">
+        <span class="vignette"><img src="images/shorts/${v.id}.webp" alt="" loading="lazy"></span>
+        <strong>${propre(v.titre)}</strong>
+        <small>${propre(v.par)}${ecrireVues(v)}</small>
+      </a>`;
+    // Un short tout neuf n'a pas encore sa photo dans le dossier : on prend celle de YouTube
+    const photo = ligne.querySelector("img");
+    photo.addEventListener("error", () => {
+      if (photo.src.includes("ytimg")) photo.remove();
+      else photo.src = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+    });
+    ligne.querySelector("a").addEventListener("click", (e) => regarder(e, v, true));
+    return ligne;
+  }));
+}
+
 // En ligne, la vidéo s'ouvre dans la page. Sur l'ordinateur (fichier local), YouTube refuse : on ouvre YouTube.
-function regarder(evenement, v) {
+function regarder(evenement, v, debout) {
   if (!location.protocol.startsWith("http")) return;
   evenement.preventDefault();
   const boite = document.createElement("dialog");
-  boite.className = "lecteur";
-  boite.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1" title="${v.titre}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><button type="button">Fermer la vidéo</button>`;
+  boite.className = debout ? "lecteur debout" : "lecteur";
+  boite.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1" title="${propre(v.titre)}" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><button type="button">Fermer la vidéo</button>`;
   boite.querySelector("button").addEventListener("click", () => boite.close());
   boite.addEventListener("close", () => boite.remove());
   document.body.append(boite);
@@ -118,13 +168,46 @@ function regarder(evenement, v) {
    6. LES CHIFFRES QUI COMPTENT
    ============================================================ */
 function compter(element) {
-  const but = Number(element.dataset.compte);
+  const but = () => Number(element.dataset.compte); // peut changer pendant que ça compte
   const depart = performance.now();
   (function avancer(temps) {
     const part = Math.min(1, Math.max(0, (temps - depart) / 1600));
-    element.textContent = Math.round(but * (1 - (1 - part) ** 3));
+    element.textContent = ecrireNombre(Math.round(but() * (1 - (1 - part) ** 3)));
     if (part < 1) requestAnimationFrame(avancer);
   })(depart);
+}
+
+/* Les chiffres de la chaîne : ceux de chaine.js, puis ceux que GitHub vient de relever sur YouTube */
+const CHIFFRES = "https://raw.githubusercontent.com/glauttusse-oss/taberac/donnees/chaine.json";
+function ecrireChiffres() {
+  const valeurs = { vues: chaine.vues, vues24: chaine.vues24, vues2026: chaine.annees?.["2026"], annee: chaine.annee?.[1], abonnes: chaine.abonnes, videos: chaine.videos };
+  document.querySelectorAll("[data-chiffre]").forEach((e) => {
+    const n = valeurs[e.dataset.chiffre];
+    if (e.closest("dl")) e.parentElement.hidden = !n;
+    if (!n) return;
+    e.dataset.compte = n;
+    e.textContent = ecrireNombre(n);
+  });
+  const jour = new Date(chaine.maj);
+  document.querySelectorAll("[data-maj]").forEach((e) => {
+    e.textContent = jour.toLocaleString("fr-FR", { timeZone: "Africa/Kinshasa", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }).replace(/^1 /, "1er ").replace(/ (?=\d\d:)/, " ").replace(":", "h");
+  });
+}
+function remplirTout() {
+  ecrireChiffres();
+  document.querySelectorAll("[data-courts]").forEach(remplirCourts);
+  const filtre = document.querySelector('[data-filtre][aria-pressed="true"]')?.dataset.filtre;
+  document.querySelectorAll("[data-videos]").forEach((g) => remplirVideos(g, g.dataset.videos === "tout" && filtre ? filtre : g.dataset.videos));
+}
+async function actualiser() {
+  try {
+    const reponse = await fetch(CHIFFRES);
+    if (!reponse.ok) return;
+    const neuf = await reponse.json();
+    if (!neuf.liste?.length || neuf.maj <= chaine.maj) return;
+    chaine = { ...chaine, ...neuf };
+    remplirTout();
+  } catch { /* pas de connexion : on garde les derniers chiffres connus */ }
 }
 
 /* ============================================================
@@ -149,7 +232,7 @@ function allumer(marche) {
 }
 
 /* ============================================================
-   9. PENDANT LE DÉFILEMENT : menu, barre dorée, sept âges
+   9. PENDANT LE DÉFILEMENT : menu, barre rouge, sept âges
    ============================================================ */
 const entete = document.querySelector(".entete");
 function auDefilement() {
@@ -173,7 +256,15 @@ addEventListener("resize", auDefilement);
    ============================================================ */
 function demarrer() {
   mettreAJour();
-  document.querySelectorAll("[data-videos]").forEach((g) => remplirVideos(g, g.dataset.videos));
+  document.querySelectorAll("[data-jusqua]").forEach((b) => { b.hidden = dateKin(new Date()) > b.dataset.jusqua; });
+  remplirTout();
+  actualiser();
+  setInterval(actualiser, 10 * MINUTE);
+
+  // La nuée bouge seulement quand on la voit ; elle reste fixe si le téléphone demande moins d'animations
+  const films = new IntersectionObserver((vus) => vus.forEach((f) => (f.isIntersecting && !calme ? f.target.play().catch(() => {}) : f.target.pause())));
+  document.querySelectorAll("main video").forEach((f) => films.observe(f));
+  if (calme) document.querySelectorAll(".vague").forEach((v) => v.pauseAnimations());
   document.querySelectorAll(".apparait, .pyramide, .jour, [data-compte]").forEach((bloc) => guetteur.observe(bloc));
   document.querySelectorAll("[data-marche]").forEach((b) => {
     ["click", "mouseenter", "focus"].forEach((geste) => b.addEventListener(geste, () => allumer(b.dataset.marche)));

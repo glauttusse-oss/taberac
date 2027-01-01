@@ -4,7 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Église Tabernacle des Rachetés de Christ (TABERAC), Kinshasa</title>
-  <meta name="description" content="Église du Message à Kimbanseke, Kinshasa, avec le Rév. Pasteur Jules Mangi. Cultes le mercredi, le vendredi et le dimanche.">
+  <meta name="description" content="Église du Message à Kimbanseke, Kinshasa, avec le Rév. Pasteur Jules Mangi. Cultes le mercredi, le vendredi et le dimanche, en direct sur YouTube le vendredi et le dimanche.">
+  <!-- La carte qui s'affiche quand on envoie le lien sur WhatsApp ou Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Église Tabernacle des Rachetés de Christ">
+  <meta property="og:title" content="Site officiel de l’Église Tabernacle des Rachetés de Christ">
+  <meta property="og:description" content="Église du Message à Kimbanseke, Kinshasa, avec le Rév. Pasteur Jules Mangi. Les prédications, les cultes en direct, les horaires et l’adresse.">
+  <meta property="og:url" content="https://glauttusse-oss.github.io/taberac/">
+  <meta property="og:image" content="https://glauttusse-oss.github.io/taberac/images/couverture-2027.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Site officiel de l’Église Tabernacle des Rachetés de Christ">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://glauttusse-oss.github.io/taberac/">
   <link rel="icon" href="images/icone.png">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add("js");</script>
@@ -32,39 +46,57 @@
     <section id="accueil" class="accueil">
       <div class="aube" aria-hidden="true"></div>
       <div class="accueil-texte">
+        <p class="officiel">Site officiel de l’église</p>
         <h1>
           <span class="ligne petit"><span>Église</span></span>
           <span class="ligne"><span>Tabernacle</span></span>
           <span class="ligne"><span>des Rachetés</span></span>
-          <span class="ligne or"><span>de Christ</span></span>
+          <span class="ligne eclat"><span>de Christ</span></span>
         </h1>
         <p class="intro">Shalom, peuple de Dieu ! Nous sommes une église du Message, conduite par le Saint-Esprit, à Kimbanseke, Kinshasa.</p>
         <p class="actions">
-          <a class="bouton dore" href="rejoindre.html">Venir au culte</a>
+          <a class="bouton rouge" href="rejoindre.html">Venir au culte</a>
           <a class="lien clair" href="videos.html">Regarder les vidéos</a>
         </p>
       </div>
       <!-- La nuée, dans la pyramide du logo -->
       <div class="scene">
+        <div class="cadre">
+        <video class="nuee-film" src="images/nuee-pyramide.mp4" poster="images/nuee-pyramide.webp" width="960" height="840" autoplay muted loop playsinline aria-hidden="true"></video>
         <svg class="trace" viewBox="0 0 800 700" role="img" aria-label="La photo de la nuée, dans la pyramide de notre logo">
           <defs><clipPath id="triangle"><path d="M400 20 L780 680 L20 680 Z"/></clipPath>
           <linearGradient id="lueur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff3cf" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
           <g clip-path="url(#triangle)" class="nuee">
-            <image href="images/nuee-pyramide.webp" width="800" height="700"/>
-            <rect class="lueur" x="-260" y="0" width="240" height="700" fill="url(#lueur)"/>
+                        <rect class="lueur" x="-260" y="0" width="240" height="700" fill="url(#lueur)"/>
           </g>
           <path class="contour-large" d="M400 20 L780 680 L20 680 Z"/>
           <path class="contour" pathLength="1" d="M400 20 L780 680 L20 680 Z"/>
         </svg>
+        </div>
       </div>
+      <svg class="vague" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#dbe6ff" d="M0 74 C260 150 520 138 780 84 S1230 24 1440 78 V170 H0 Z"><animate attributeName="d" dur="13s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M0 74 C260 150 520 138 780 84 S1230 24 1440 78 V170 H0 Z;M0 96 C260 30 520 52 780 104 S1230 142 1440 92 V170 H0 Z;M0 74 C260 150 520 138 780 84 S1230 24 1440 78 V170 H0 Z"/></path>
+        <path fill="#e30613" d="M0 70 C260 146 520 132 780 78 S1230 18 1440 72 V84 C1230 32 1040 42 780 92 S260 160 0 84 Z"><animate attributeName="d" dur="11s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M0 70 C260 146 520 132 780 78 S1230 18 1440 72 V84 C1230 32 1040 42 780 92 S260 160 0 84 Z;M0 66 C260 118 520 142 780 100 S1230 24 1440 50 V62 C1230 40 1040 74 780 114 S260 132 0 80 Z;M0 70 C260 146 520 132 780 78 S1230 18 1440 72 V84 C1230 32 1040 42 780 92 S260 160 0 84 Z"/></path>
+        <path fill="#fff" d="M0 106 C260 168 520 160 780 118 S1230 62 1440 108 V170 H0 Z"><animate attributeName="d" dur="11s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1" values="M0 106 C260 168 520 160 780 118 S1230 62 1440 108 V170 H0 Z;M0 102 C260 146 520 168 780 138 S1230 66 1440 88 V170 H0 Z;M0 106 C260 168 520 160 780 118 S1230 62 1440 108 V170 H0 Z"/></path>
+      </svg>
     </section>
 
-    <p class="prochain"><span id="prochain-titre">Prochain culte</span> <strong id="prochain-date">Dimanche, 9h30</strong> <span id="prochain-nom">Grand culte dominical</span></p>
+    <p class="prochain"><span id="prochain-titre">Prochain culte</span> <strong id="prochain-date">Dimanche, 9h30</strong> <span id="prochain-nom">Grand culte dominical</span> <a class="lien" href="https://www.youtube.com/@pasteurmangitv2929/live" target="_blank" rel="noopener">Suivre en direct sur YouTube</a></p>
+
+    <!-- ========== LES VŒUX 2027 (ce bloc disparaît tout seul après le 31 janvier) ========== -->
+    <section class="voeux" data-jusqua="2027-01-31">
+      <p class="annee" aria-hidden="true">2027</p>
+      <div class="apparait">
+        <h2>Bonne et heureuse année 2027</h2>
+        <p>L’Église Tabernacle des Rachetés de Christ vous présente ses vœux. Que Dieu vous bénisse, vous et votre famille.</p>
+      </div>
+    </section>
 
     <section class="bienvenue">
       <div class="apparait">
         <h2>Bienvenue au Tabernacle des Rachetés de Christ</h2>
         <p>Nous sommes une église interdénominationnelle, qui dépend du Saint-Esprit. Chaque semaine, nous nous rassemblons pour la Parole, la prière et la louange.</p>
+        <p>L’église se trouve dans le quartier 17 Mai, à Kimbanseke, Kinshasa, en République démocratique du Congo. Elle a été fondée par le Rév. Pasteur Jules Mangi, qui la conduit aujourd’hui.</p>
         <p>Nous vous accueillons à bras ouverts.</p>
         <p lang="en" class="anglais">Welcome to the Tabernacle of the Redeemed of Christ. May God bless you.</p>
       </div>
@@ -72,6 +104,21 @@
         <img src="images/pasteur-accueil.webp" width="900" height="1200" loading="lazy" alt="Portrait souriant du pasteur Jules Mangi">
         <span><strong>Rév. Pasteur Jules Mangi</strong> Responsable et fondateur de l’église</span>
       </a>
+    </section>
+
+    <!-- ========== À QUOI SERT CE SITE ========== -->
+    <section class="guide">
+      <div class="apparait">
+        <h2>Ici, vous êtes sur le site officiel de l’église</h2>
+        <p>Ce site rassemble au même endroit tout ce qui concerne le Tabernacle des Rachetés de Christ. Il est fait pour les membres, pour ceux qui nous suivent de loin et pour ceux qui viennent pour la première fois.</p>
+      </div>
+      <ul>
+        <li class="apparait"><a href="eglise.html"><strong>Connaître l’église</strong><span>Qui nous sommes, le pasteur et son ministère, et une visite de la salle en vidéo.</span></a></li>
+        <li class="apparait"><a href="convictions.html"><strong>Savoir ce que nous croyons</strong><span>Le Message du temps de la fin, le prophète et les passages de la Bible.</span></a></li>
+        <li class="apparait"><a href="videos.html"><strong>Écouter les prédications</strong><span>Les nouvelles vidéos de la chaîne arrivent ici toutes seules.</span></a></li>
+        <li class="apparait"><a href="https://www.youtube.com/@pasteurmangitv2929/live" target="_blank" rel="noopener"><strong>Suivre un culte en direct</strong><span>Le vendredi à 16h30 et le dimanche à 9h30, heure de Kinshasa.</span></a></li>
+        <li class="apparait"><a href="rejoindre.html"><strong>Venir prier avec nous</strong><span>Les horaires, l’adresse, le chemin et le contact.</span></a></li>
+      </ul>
     </section>
 
     <!-- ========== LE PROPHÈTE, AU CENTRE ========== -->
@@ -86,7 +133,20 @@
         </figure>
         <p class="apparait">Nous croyons qu’il est le véritable prophète promis dans Malachie, chapitre 4, le messager que Dieu a envoyé au temps de la fin.</p>
       </div>
-      <a class="bouton dore" href="convictions.html">Découvrir nos convictions</a>
+      <a class="bouton rouge" href="convictions.html">Découvrir nos convictions</a>
+    </section>
+
+    <!-- ========== LA GRANDE VEILLÉE ET LES SHORTS (listes dans videos.js) ========== -->
+    <section class="veillee">
+      <div class="veillee-haut">
+        <ul class="grille-videos" data-videos="veillee" data-nombre="1"></ul>
+        <div class="apparait">
+          <h2>Revivez la Grande Veillée</h2>
+          <p>Du 30 au 31 décembre 2026, nous avons veillé ensemble pour la Sainte Cène, jusqu’à l’aube. Plus de six heures de louange, de prière et de Parole.</p>
+        </div>
+      </div>
+      <h3>Les moments forts en une minute</h3>
+      <ul class="rail" data-courts></ul>
     </section>
 
     <!-- ========== L'EMPLOI DU TEMPS DE LA SEMAINE ========== -->
@@ -113,6 +173,7 @@
             <p class="heures"><time>16h30</time><time>18h30</time></p>
             <p class="nom">Prédication</p>
             <p class="quoi">L’enseignement de la Parole.</p>
+            <p class="direct">En direct</p>
           </div>
         </li>
         <li class="jour libre" data-jour="6"><h3>Samedi</h3><p>Pas de culte</p></li>
@@ -122,6 +183,7 @@
             <p class="heures"><time>9h30</time><time>13h30</time></p>
             <p class="nom">Grand culte dominical</p>
             <p class="quoi">Louange, adoration et prédication.</p>
+            <p class="direct">En direct</p>
           </div>
         </li>
         </ul>
@@ -140,14 +202,24 @@
       <ul class="grille-videos" data-videos="predication" data-nombre="3"></ul>
     </section>
 
-    <!-- Chiffres de la chaîne au 26 décembre 2026 : à mettre à jour de temps en temps -->
+    <!-- Chiffres de la chaîne au 1er janvier 2027 : à mettre à jour de temps en temps -->
+    <!-- Ces chiffres se mettent à jour tout seuls (voir chaine.js) -->
     <section class="impact">
-      <p class="impact-grand"><strong data-compte="631">631</strong> vidéos pour nourrir votre foi</p>
+      <div>
+        <h2 class="apparait">PASTEUR MANGI TV, la chaîne de l’église</h2>
+        <p class="impact-texte">Nos cultes sont filmés et diffusés sur YouTube, pour que la Parole arrive aussi à ceux qui ne peuvent pas être dans la salle.</p>
+        <p class="impact-grand"><strong data-chiffre="vues" data-compte="78623">78 623</strong> vues sur la chaîne</p>
+        <a class="youtube-grand" href="https://www.youtube.com/@pasteurmangitv2929" target="_blank" rel="noopener"><img src="images/youtube.png" width="154" height="52" alt="YouTube"> <span>PASTEUR MANGI TV</span></a>
+      </div>
       <dl>
-        <div><dd data-compte="874">874</dd><dt>abonnés suivent la chaîne</dt></div>
-        <div><dd data-compte="3">3</dd><dt>cultes chaque semaine</dt></div>
+        <div hidden><dd data-chiffre="vues24" data-compte="0">0</dd><dt>vues ces dernières 24 heures</dt></div>
+        <div><dd data-chiffre="vues2026" data-compte="22720">22 720</dd><dt>vues sur nos vidéos de 2026</dt></div>
+        <div hidden><dd data-chiffre="annee" data-compte="0">0</dd><dt>vues depuis le 1er janvier</dt></div>
+        <div><dd><small>plus de</small> <span data-compte="350">350</span></dd><dt>personnes ensemble en direct, pendant la Grande Veillée du 30 au 31 décembre</dt></div>
+        <div><dd data-chiffre="abonnes" data-compte="898">898</dd><dt>abonnés</dt></div>
+        <div><dd data-chiffre="videos" data-compte="650">650</dd><dt>vidéos à regarder gratuitement</dt></div>
       </dl>
-      <a class="youtube-grand" href="https://www.youtube.com/@pasteurmangitv2929" target="_blank" rel="noopener"><img src="images/youtube.png" width="154" height="52" alt="YouTube"> <span>PASTEUR MANGI TV</span></a>
+      <p class="maj">Chiffres de YouTube, relevés le <span data-maj>1er janvier 2027</span></p>
     </section>
 
     <!-- ========== LE CHEMIN POUR VENIR ========== -->
@@ -167,7 +239,7 @@
     <img src="images/logo.png" width="480" height="481" loading="lazy" alt="Logo de l’Église Tabernacle des Rachetés de Christ">
     <div>
       <p class="benediction">Que Dieu vous bénisse richement !</p>
-      <p>Église Tabernacle des Rachetés de Christ (TABERAC)<br>8 bis, avenue Ngasu, quartier 17 Mai, Kimbanseke, Kinshasa</p>
+      <p>Site officiel de l’Église Tabernacle des Rachetés de Christ (TABERAC)<br>8 bis, avenue Ngasu, quartier 17 Mai, Kimbanseke, Kinshasa</p>
     </div>
     <p class="pied-liens"><a href="https://www.youtube.com/@pasteurmangitv2929" target="_blank" rel="noopener">YouTube</a> <a href="tel:+243895542966">+243 895 542 966</a></p>
   </footer>
@@ -178,6 +250,7 @@
     <a class="btn-whatsapp" href="https://wa.me/243826787512" target="_blank" rel="noopener"><img src="images/whatsapp.png" width="148" height="148" alt=""><span>WhatsApp</span></a>
   </div>
 
+  <script src="chaine.js"></script>
   <script src="videos.js"></script>
   <script src="script.js"></script>
 </body>
