@@ -105,7 +105,7 @@ menu.addEventListener("click", () => ouvrirMenu(false));
 function ranger(liste, courtes) {
   const connues = new Map(liste.map((v) => [v.id, v]));
   const ailleurs = new Set([...videos, ...courts].map((v) => v.id));
-  const recentes = chaine.liste.filter((v) => v.court === courtes && (connues.has(v.id) || !ailleurs.has(v.id)));
+  const recentes = chaine.liste.filter((v) => v.court === courtes && !cachees.includes(v.id) && (connues.has(v.id) || !ailleurs.has(v.id)));
   const ids = new Set(recentes.map((v) => v.id));
   return [...recentes.map((v) => ({ ...v, ...connues.get(v.id), vues: v.vues })), ...liste.filter((v) => !ids.has(v.id))];
 }
@@ -249,13 +249,14 @@ function titreEtOrateur(brut) {
   for (const p of parts) {
     const theme = p.match(/th[eè]me\s*:?\s*(.+)/i);
     if (theme) titre = theme[1];
-    const o = p.match(estOrateur);
+    const sans = p.replace(/^louange,\s*/i, "");
+    const o = sans.match(estOrateur);
     if (o) {
       const nom = o[2].replace(/^(pasteur|pastor|past)\.?\s+/i, "").toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace("Heritier", "Héritier");
-      par = { r: "Rév.", p: "Pasteur", f: "Fr", s: "Sr" }[p[0].toLowerCase()] + " " + nom;
+      par = { r: "Rév.", p: "Pasteur", f: "Fr", s: "Sr" }[sans[0].toLowerCase()] + " " + nom;
     }
   }
-  const reste = parts.filter((p) => !estOrateur.test(p));
+  const reste = parts.filter((p) => !estOrateur.test(p.replace(/^louange,\s*/i, "")));
   if (!titre || /^(pr[eé]dication|pri[eè]re|culte|exhortation)s?$/i.test(titre)) titre = reste.find((p) => !/\d{4}/.test(p) && !/^(pr[eé]dication|pri[eè]re|exhortation)s?$/i.test(p)) || reste[0] || brut;
   titre = titre.replace(/\s+/g, " ").replace(/^[ .:|-]+|[ .:|-]+$/g, "");
   const grandes = (titre.match(/\p{Lu}/gu) || []).length, petites = (titre.match(/\p{Ll}/gu) || []).length;

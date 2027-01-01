@@ -56,6 +56,7 @@ def titre_et_orateur(brut):
     parts = [p.strip() for p in re.split(r"\s*\|+\s*|\s+I{2,3}(?=\s|$)\s*", brut) if p.strip()] or [brut]
     orateur, theme = "", ""
     for p in parts:
+        p = re.sub(r"^louange,\s*", "", p, flags=re.I)
         m = re.search(r"TH[EÈ]ME\s*:?\s*(.+)", p, re.I)
         if m: theme = m[1]
         m = re.match(r"(R[EÉ]V|PAST|FR[EÈ]RE|FR|SR|SŒUR)\w*\.?\s+(.*)", p, re.I)
@@ -63,7 +64,7 @@ def titre_et_orateur(brut):
             sorte = {"R": "Rév.", "P": "Pasteur", "F": "Fr", "S": "Sr"}[p[0].upper()]
             orateur = sorte + " " + re.sub(r"^(pasteur|pastor|past)\.?\s+", "", m[2], flags=re.I).title().replace("Heritier", "Héritier")
     if not theme:
-        reste = [p for p in parts if not re.match(r"(R[EÉ]V|PAST|FR\b|SR\b)", p, re.I)]
+        reste = [p for p in parts if not re.match(r"(?:louange,\s*)?(R[EÉ]V|PAST|FR\b|SR\b)", p, re.I)]
         dates = [p for p in reste if re.search(r"\d{4}", p)]
         theme = next((p for p in reste if p not in dates), None) or (reste or parts)[0]
     if re.fullmatch(r"(pr[eé]dication|pri[eè]re|culte|exhortation)s?", theme, re.I): theme = parts[0]
