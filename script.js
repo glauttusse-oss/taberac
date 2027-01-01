@@ -202,12 +202,65 @@ function remplirTout() {
 async function actualiser() {
   try {
     const reponse = await fetch(CHIFFRES);
-    if (!reponse.ok) return;
-    const neuf = await reponse.json();
-    if (!neuf.liste?.length || neuf.maj <= chaine.maj) return;
-    chaine = { ...chaine, ...neuf };
-    remplirTout();
-  } catch { /* pas de connexion : on garde les derniers chiffres connus */ }
+    if (reponse.ok) {
+      const neuf = await reponse.json();
+      if (!neuf.liste?.length || neuf.maj <= chaine.maj) return;
+      chaine = { ...chaine, ...neuf };
+      return remplirTout();
+    }
+  } catch { /* on essaie l'autre chemin */ }
+  try {
+    await chercherNouvelles();
+  } catch { /* pas de connexion : on garde les dernières vidéos connues */ }
+}
+
+/* Les dernières vidéos, lues directement dans le flux public de la chaîne (titres et dates, sans les vues) */
+const FLUX = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent("https://www.youtube.com/feeds/videos.xml?channel_id=UCUdhRih3OwMsbbA2XKlTN2Q");
+async function chercherNouvelles() {
+  const donnees = await (await fetch(FLUX)).json();
+  if (donnees.status !== "ok") return;
+  const ids = new Set(chaine.liste.map((v) => v.id));
+  const titres = new Set(chaine.liste.map((v) => v.brut)); // un direct coupé laisse plusieurs vidéos du même titre
+  const nouvelles = [];
+  for (const item of donnees.items) {
+    const id = item.link.match(/(?:v=|shorts\/)([\w-]{11})/)?.[1];
+    const brut = item.title.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'");
+    if (!id || ids.has(id) || titres.has(brut)) continue;
+    titres.add(brut);
+    const quand = new Date(item.pubDate.replace(" ", "T") + "Z");
+    nouvelles.push({
+      id, brut, ...titreEtOrateur(brut), vues: 0, quand: quand.toISOString(),
+      date: quand.toLocaleDateString("fr-FR", { timeZone: "Africa/Kinshasa", day: "numeric", month: "long", year: "numeric" }).replace(/^1 /, "1er "),
+      court: item.link.includes("/shorts/"),
+      genre: /louange|adoration|chant|cantique|worship/i.test(brut) ? "louange" : "predication",
+    });
+  }
+  if (!nouvelles.length) return;
+  chaine = { ...chaine, liste: [...nouvelles, ...chaine.liste] };
+  remplirTout();
+}
+
+// « CULTE DU 3 JANVIER II THÈME : LA FOI II REV JULES MANGI » devient « La foi », par Rév. Jules Mangi
+const NOMS = Object.fromEntries("Dieu Jésus Jésus-Christ Christ Seigneur Saint-Esprit Esprit Parole Bible Église Message Mangi Jules Héritier Billy Israël Élie Paul Kinshasa Cène".split(" ").map((n) => [n.toLowerCase(), n]));
+function titreEtOrateur(brut) {
+  const parts = brut.split(/\s*\|+\s*|\s+I{2,3}(?=\s|$)\s*/).map((p) => p.trim()).filter(Boolean);
+  const estOrateur = /^(r[eé]v|past|fr[eè]re|fr|sr|sœur)[a-zéè]*\.?\s+(.+)/i;
+  let par = "PASTEUR MANGI TV", titre = "";
+  for (const p of parts) {
+    const theme = p.match(/th[eè]me\s*:?\s*(.+)/i);
+    if (theme) titre = theme[1];
+    const o = p.match(estOrateur);
+    if (o) {
+      const nom = o[2].replace(/^(pasteur|pastor|past)\.?\s+/i, "").toLowerCase().replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase()).replace("Heritier", "Héritier");
+      par = { r: "Rév.", p: "Pasteur", f: "Fr", s: "Sr" }[p[0].toLowerCase()] + " " + nom;
+    }
+  }
+  const reste = parts.filter((p) => !estOrateur.test(p));
+  if (!titre || /^(pr[eé]dication|pri[eè]re|culte|exhortation)s?$/i.test(titre)) titre = reste.find((p) => !/\d{4}/.test(p) && !/^(pr[eé]dication|pri[eè]re|exhortation)s?$/i.test(p)) || reste[0] || brut;
+  titre = titre.replace(/\s+/g, " ").replace(/^[ .:|-]+|[ .:|-]+$/g, "");
+  const grandes = (titre.match(/\p{Lu}/gu) || []).length, petites = (titre.match(/\p{Ll}/gu) || []).length;
+  if (grandes > petites) titre = titre.split(" ").map((m) => NOMS[m.toLowerCase().replace(/[,.;!?]/g, "")] || m.toLowerCase()).join(" ");
+  return { titre: titre.charAt(0).toUpperCase() + titre.slice(1), par };
 }
 
 /* ============================================================
