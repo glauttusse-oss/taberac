@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 
 CHAINE = "UCUdhRih3OwMsbbA2XKlTN2Q"
 DEPART = {"2027": 78623}            # total des vues le 1er janvier de chaque année
-ANNEES = {"2026": 22720}            # vues des vidéos publiées en 2026, comptées le 1er janvier 2027
+ANNEES = {"2026": 29752}            # total exact de 2026, lu dans YouTube Studio le 1er janvier 2027
 ICI = pathlib.Path(__file__).resolve().parent.parent
 
 
